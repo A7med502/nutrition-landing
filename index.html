@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نيوترشن - Nutrition | رحلتك نحو الرشاقة والصحة بثقة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #155e37;
+      --primary-dark: #0b3d21;
+      --primary-light: #e8f7ee;
+      --accent: #d4af37;
+      --accent-soft: #fbf7e6;
+      --accent-orange: #e67e22;
+      --text-dark: #1a251e;
+      --text-muted: #53645a;
+      --bg-page: #f7faf8;
+      --white: #ffffff;
+      --border: #dbe8df;
+      --shadow: 0 16px 36px rgba(11, 61, 33, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    .top-bar {
+      background: linear-gradient(90deg, #b8860b, var(--primary-dark), #1b7343);
+      color: var(--white);
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at top left, #1d6e41 0%, var(--primary-dark) 85%);
+      color: var(--white);
+      padding: 60px 0 75px;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffe89e;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+
+    .hero h1 span {
+      color: #ffd700;
+    }
+
+    .hero p.lead {
+      font-size: 1.15rem;
+      color: #e2f2e8;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .hero-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-perk-item {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      border-radius: 16px;
+      padding: 15px 26px;
+      font-size: 1.05rem;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f1c40f, #d4af37);
+      color: #0b3d21;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+    }
+
+    /* Hero Card / Visual Image Card */
+    .hero-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-top: 6px solid var(--accent);
+    }
+
+    .hero-img-container {
+      width: 100%;
+      height: 220px;
+      background: #e1ede5;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-card-content {
+      padding: 22px;
+      color: var(--text-dark);
+    }
+
+    .hero-card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .timer-box {
+      background: #fff7e6;
+      border: 1px solid #f9e2b3;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #b37400;
+      margin-bottom: 14px;
+    }
+
+    .mini-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-page);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .mini-price-row strong {
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    /* Why Us Section */
+    section {
+      padding: 60px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 40px;
+    }
+
+    .section-header span {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .grid-why {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .why-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+
+    .why-card:hover {
+      transform: translateY(-5px);
+      border-color: #a4ccb5;
+    }
+
+    .why-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .why-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    .why-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* After Sales Support Section */
+    .after-sales {
+      background: linear-gradient(135deg, #f0f7f3 0%, #e6f3ec 100%);
+      border-radius: 30px;
+      padding: 45px 35px;
+      margin: 20px 0;
+      border: 1px solid #cce3d5;
+    }
+
+    .sales-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .sales-features {
+      list-style: none;
+    }
+
+    .sales-feature-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 16px;
+      background: var(--white);
+      padding: 16px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.02);
+      border-right: 4px solid var(--accent);
+    }
+
+    .sales-feature-item .check {
+      color: var(--primary);
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    .sales-feature-item h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .sales-feature-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Packages Section */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #fffdf6 0%, #ffffff 40%);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -14px;
+      right: 24px;
+      background: var(--accent);
+      color: #0b3d21;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .price-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .price-amount span {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 26px;
+    }
+
+    .price-features li {
+      padding: 9px 0;
+      border-bottom: 1px dashed #e2ede6;
+      font-size: 0.96rem;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-features li:last-child {
+      border-bottom: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .testi-stars {
+      color: #f1c40f;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .testi-card p {
+      font-style: italic;
+      font-size: 0.94rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .testi-author {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    /* Contact Strip */
+    .contact-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .num-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .num-card:hover {
+      background: var(--primary-light);
+    }
+
+    .num-card .phone {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      direction: ltr;
+      margin-bottom: 10px;
+    }
+
+    .num-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .small-btn {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .wa-btn {
+      background: #1ea857;
+      color: #fff;
+    }
+
+    .call-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      background: #f0f4f1;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Floating WhatsApp */
+    .float-wa {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #1ea857;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 13px 20px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(30, 168, 87, 0.4);
+      z-index: 999;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid,
+      .sales-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 40px 0 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    ⏱️ تبقّى ساعات قليلة على انتهاء العرض — شحن مجاني 🚚 + متابعة كاملة مجاناً مع كورس Nutrition
+  </div>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">✨ نيوترشن - Nutrition</span>
+        <h1>تغلبي على التردد وابدئي <span>أقوى تجربة تحول</span> لصحّتك ورشاقتك</h1>
+        <p class="lead">
+          كورس Nutrition ليس مجرد نظام غذائي، بل رحلة متكاملة مصممة خصيصاً لجسمك، مع متابعة يومية تضمن التزامك وشحن مجاني حتى باب بيتك.
+        </p>
+
+        <div class="hero-perks">
+          <div class="hero-perk-item">🚚 شحن مجاني وسريع</div>
+          <div class="hero-perk-item">💬 متابعة حقيقية ومستمرة</div>
+          <div class="hero-perk-item">🎯 خطة مخصصة لجسمك</div>
+          <div class="hero-perk-item">💖 دعم دائم حتى بعد النتائج</div>
+        </div>
+
+        <div class="cta-group">
+          <a class="btn btn-gold" href="https://wa.me/201125496962?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%88%D9%82%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%83%D9%88%D8%B1%D8%B3%20Nutrition%20%D9%88%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B" target="_blank" rel="noopener">
+            💬 احجزي عرضكِ عبر واتساب الآن
+          </a>
+          <a class="btn btn-outline-light" href="#packages">👇 شاهدي العروض والأسعار</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-img-container">
+          <img src="https://raw.githubusercontent.com/A7med502/nutrition-landing/main/hero-consultation.jpg" alt="Nutrition Consultation" onerror="this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80'">
+        </div>
+        <div class="hero-card-content">
+          <div class="timer-box">
+            <span>⏱️ عرض ساري لفترة محدودة جداً</span>
+          </div>
+          <div class="mini-price-row">
+            <span>كورس الشهر (تأسيسي)</span>
+            <strong>1350 جنيه</strong>
+          </div>
+          <div class="mini-price-row">
+            <span>كورس الشهرين (التحول الكامل)</span>
+            <strong>2000 جنيه</strong>
+          </div>
+          <a class="btn btn-primary" style="margin-top: 10px; width: 100%;" href="https://wa.me/201205347610?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%8A%D9%88%D8%AA%D8%B1%D8%B4%D9%86%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D9%88%D8%A7%D9%84%D8%AD%D8%AC%D8%B2" target="_blank" rel="noopener">
+            📱 استفسري فوراً عبر الواتساب
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="why-us">
+    <div class="container">
+      <div class="section-header">
+        <span>لماذا تحجزين معنا؟</span>
+        <h2>لماذا كورس Nutrition هو خيارك الأفضل؟</h2>
+        <p>نحن لا نبيعك مجرد برنامج، بل نبني معك أسلوب حياة صحي يناسب طبيعة يومك وجسمك.</p>
+      </div>
+
+      <div class="grid-why">
+        <div class="why-card">
+          <div class="why-icon">🥗</div>
+          <h3>بدون حرمان أو تجويع</h3>
+          <p>أنظمتنا مرنة ومتنوعة تحتوي على خيارات تحبينها وتناسب نمط حياتك اليومي.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">👩‍⚕️</div>
+          <h3>متابعة دورية مستمرة</h3>
+          <p>لن تكوني بمفردك؛ نتابع وزنك، قياساتك، وتطورك خطوة بخطوة للإجابة عن كل تساؤل.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🚚</div>
+          <h3>شحن مجاني لباب بيتك</h3>
+          <p>السعر شامل التوصيل بالكامل دون أي رسوم مخفية أو مفاجئة.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🌟</div>
+          <h3>تعديل مستمر حسب استجابتك</h3>
+          <p>إذا احتاج جسمك لأي تعديل على الخطة، نعدلها فوراً لتضمني استمرار النزول.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="after-sales">
+        <div class="sales-grid">
+          <div>
+            <span style="color: var(--accent); font-weight: 800; font-size: 0.95rem;">💖 اهتمامنا لا ينتهي بالشراء</span>
+            <h2 style="color: var(--primary-dark); font-size: 1.8rem; font-weight: 800; margin: 8px 0 16px;">ميزات "ما بعد البيع" والدعم المستمر</h2>
+            <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 20px;">
+              أكبر مخاوف الكثيرات هي الشعور بالإحباط أو الوحدة بعد شراء أي كورس؛ معنا نضمن لكِ بيئة داعمة ترافقك حتى تصلي لهدفك:
+            </p>
+          </div>
+          <div class="sales-features">
+            <div class="sales-feature-item">
+              <div class="check">✓</div>
+              <div>
+                <h4>متابعة أسبوعية دقيقة</h4>
+                <p>مراجعة دورية للوزن والقياسات وتقييم دوري للاستجابة.</p>
+              </div>
+            </div>
+            <div class="sales-feature-item">
+              <div class="check">✓</div>
+              <div>
+                <h4>استشارات فورية عبر الواتساب</h4>
+                <p>فريقنا يجيب على استفساراتكِ اليومية حول الوجبات والبدائل.</p>
+              </div>
+            </div>
+            <div class="sales-feature-item">
+              <div class="check">✓</div>
+              <div>
+                <h4>خطة تثبيت الوزن مجاناً</h4>
+                <p>بعد الوصول لهدفكِ، نمنحكِ توجيهات تثبيت الوزن لضمان الحفاظ على النتيجة.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages" style="background: #ffffff; border-radius: 30px; margin: 30px 0;">
+    <div class="container">
+      <div class="section-header">
+        <span>العروض الحالية</span>
+        <h2>باقات كورس Nutrition — اختاري الأنسب لكِ</h2>
+        <p>الأسعار نهائية وشاملة الشحن والمتابعة المجانية طوال فترة الكورس.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <div class="price-title">كورس الشهر (التأسيسي)</div>
+            <div class="price-amount">1350 <span>جنيه</span></div>
+            <ul class="price-features">
+              <li>✅ كورس Nutrition متكامل لمدة شهر</li>
+              <li>✅ شحن مجاني بالكامل</li>
+              <li>✅ متابعة يومية وأسبوعية</li>
+              <li>✅ تعديل الخطة حسب استجابة جسمكِ</li>
+              <li>✅ دعم واستشارات واتساب طوال الشهر</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/201129494412?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%82%20%D8%AD%D8%AC%D8%B2%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20(1350%20%D8%AC%D9%86%D9%8A%D9%87)" target="_blank" rel="noopener">
+            🛒 اطلبي كورس الشهر (1350 جنيه)
+          </a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="popular-tag">الأكثر طلباً وتوفيراً 🔥</div>
+          <div>
+            <div class="price-title">كورس الشهرين (التحول الشامل)</div>
+            <div class="price-amount">2000 <span>جنيه</span></div>
+            <ul class="price-features">
+              <li>✅ كورس Nutrition مكثف لمدة شهرين كاملين</li>
+              <li>✅ شحن مجاني بالكامل</li>
+              <li>✅ متابعة دقيقة ويومية طوال الـ 60 يوماً</li>
+              <li>✅ خطة مخصصة وتعديل مستمر للوجبات</li>
+              <li>✅ خطة تثبيت الوزن مجاناً بعد انتهاء الكورس</li>
+              <li>✅ توفير أكثر من 700 جنيه مقارنة بالشهر المنفرد</li>
+            </ul>
+          </div>
+          <a class="btn btn-gold" href="https://wa.me/201141140068?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%82%20%D8%AD%D8%AC%D8%B2%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D9%86%20(2000%20%D8%AC%D9%86%D9%8A%D9%87)" target="_blank" rel="noopener">
+            🔥 اطلبي كورس الشهرين (2000 جنيه)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span>آراء مشتركاتنا</span>
+        <h2>تجارب حقيقية من مشتركات كورس Nutrition</h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"أكثر شيء عجبني المتابعة اليومية والتشجيع؛ ما حسيت إني لوحدي أبداً، والنزول كان طبيعي وبدون جوع!"</p>
+          <div class="testi-author">- سارة م.</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"كورس الشهرين كان أفضل قرار؛ المتابعة حتى بعد ما خلصت كانت ممتازة وثبّتت وزني بدون مشاكل."</p>
+          <div class="testi-author">- أميرة ع.</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"الشحن كان مجاني ووصل لباب البيت، والنظام مرن جداً ومناسب لجدول عملي."</p>
+          <div class="testi-author">- رانيا خ.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2>جاهزة للبدء؟ تواصلي معنا الآن</h2>
+        <p style="color: var(--text-muted); margin-top: 6px;">
+          اضغطي على أي رقم للتواصل المباشر عبر واتساب أو الاتصال الهاتفي:
+        </p>
+
+        <div class="numbers-grid">
+          <div class="num-card">
+            <span class="phone">01125496962</span>
+            <div class="num-actions">
+              <a class="small-btn wa-btn" href="https://wa.me/201125496962?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Nutrition" target="_blank" rel="noopener">واتساب</a>
+              <a class="small-btn call-btn" href="tel:01125496962">اتصال</a>
+            </div>
+          </div>
+
+          <div class="num-card">
+            <span class="phone">01129494412</span>
+            <div class="num-actions">
+              <a class="small-btn wa-btn" href="https://wa.me/201129494412?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1" target="_blank" rel="noopener">واتساب</a>
+              <a class="small-btn call-btn" href="tel:01129494412">اتصال</a>
+            </div>
+          </div>
+
+          <div class="num-card">
+            <span class="phone">01141140068</span>
+            <div class="num-actions">
+              <a class="small-btn wa-btn" href="https://wa.me/201141140068?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D9%86" target="_blank" rel="noopener">واتساب</a>
+              <a class="small-btn call-btn" href="tel:01141140068">اتصال</a>
+            </div>
+          </div>
+
+          <div class="num-card">
+            <span class="phone">01205347610</span>
+            <div class="num-actions">
+              <a class="small-btn wa-btn" href="https://wa.me/201205347610?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Nutrition" target="_blank" rel="noopener">واتساب</a>
+              <a class="small-btn call-btn" href="tel:01205347610">اتصال</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    نيوترشن - Nutrition — جميع الحقوق محفوظة ©
+  </footer>
+
+  <a class="float-wa" href="https://wa.me/201125496962?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%83%D9%88%D8%B1%D8%B3%20Nutrition" target="_blank" rel="noopener">
+    💬 تواصل سريع عبر واتساب
+  </a>
+
+</body>
+</html>
